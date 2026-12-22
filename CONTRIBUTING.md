@@ -96,6 +96,18 @@ examples) and prints a metrics table. `check.sh` runs it; any lint error
 fails. When you fix a layout problem that came from the field, add an input
 that reproduces it to the eval set.
 
+## Skill eval cases (model-based skill tests)
+
+A skill may ship eval cases under `skills/<category>/<skill>/evals/<case>/case.yaml`
+in the agent-testsuite CasesFile format (see Rahola/agent-suite,
+`packages/agent-testsuite`): `collection`, and per skill `triggers`
+(prompt + should_trigger) and `tasks` (prompt + expect with only
+`output_contains` / `output_not_contains`). The deterministic lint
+`python3 tools/edgy-skill-evals.py` runs on every PR via `check.sh`
+(step `edgy-skill-evals`). The model-based run (`agent-suite skilltest`)
+runs only on main when a new version is tagged, because it needs a model
+key. See `skills/architecture/edgy-deep-dive/evals/` for a working example.
+
 ## Relationship vocabulary — one source
 
 The 24 EDGY core links, their allowed (source → target) pairs and the

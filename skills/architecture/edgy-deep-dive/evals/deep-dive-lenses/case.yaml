@@ -1,0 +1,42 @@
+# Skill eval cases for edgy-deep-dive, in the agent-testsuite CasesFile format
+# (Rahola/agent-suite, packages/agent-testsuite/src/agent_testsuite/skilltest.py).
+#
+# The deterministic lint of this file runs on every PR via
+# `tools/check.sh` (step "edgy-skill-evals"). The model-based run
+# (`agent-suite skilltest`, triggering + tasks domains) runs only on main
+# when a new version is tagged — it needs a model key and is not free.
+collection: edgy-skills
+skills:
+  - id: edgy-deep-dive
+    triggers:
+      - prompt: >-
+          We already have an edgy-model.json for the company from the full
+          assessment. Now analyse one element pair in depth: the direct and
+          2-hop links between the capability and organisation elements through
+          the dependency and gaps lenses, and produce a focused report plus a
+          pairwise diagram.
+        should_trigger: true
+      - prompt: >-
+          Draw a C4 system context and container diagram for our mobile
+          application, derived from its source code and documentation.
+        should_trigger: false
+    tasks:
+      - id: four-lenses
+        prompt: >-
+          List the four analytical lenses this skill offers and, in one
+          sentence each, what each lens examines.
+        expect:
+          output_contains: [dependency, alignment, gaps, opportunities]
+      - id: required-input
+        prompt: >-
+          What input must already exist before this skill can run, and what
+          does it produce?
+        expect:
+          output_contains: [edgy-model.json]
+      - id: diagram-notation
+        prompt: >-
+          Which diagram notation does this skill use for its pairwise diagram,
+          and which notation does it not use?
+        expect:
+          output_contains: [draw.io]
+          output_not_contains: [ArchiMate]
