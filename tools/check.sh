@@ -8,7 +8,7 @@
 # Vaiheet: validator, registry-sync, examples-refs, core-links-sync,
 # edgy-tests, edgy-geometry-tests, edgy-lint-tests, edgy-render-tests,
 # edgy-structure-tests, edgy-tool-tests, edgy-model, edgy-model-diff-tests, edgy-archimate-tests,
-# edgy-graph-tests, edgy-examples-golden, edgy-contract, edgy-notation-core, edgy-c4, edgy-architecture, trace-fixtures, examples-vs-v2.4.0, edgy-present, edgy-model-compat, adapter-install, edgy-official-shapes, edgy-eval, edgy-lint,
+# edgy-graph-tests, edgy-examples-golden, edgy-contract, edgy-notation-core, edgy-c4, edgy-architecture, trace-fixtures, examples-vs-v2.4.0, edgy-present, edgy-model-compat, adapter-install, edgy-official-shapes, edgy-eval, edgy-skill-evals, edgy-lint,
 # edgy-lint-strict, edgy-series, edgy-qa,
 # privacy-scan.
 #
@@ -299,6 +299,12 @@ run_step "edgy-model" edgy_model_checks
 
 # --- Vaihe 3c3: eval-setti (isot fiktiiviset syötteet) -----------------------
 run_step "edgy-eval" python3 tools/edgy-eval.py
+
+# --- Vaihe 3c4: skillien eval-tapausten deterministinen lint -----------------
+# skills/**/evals/**/case.yaml validoidaan ilman mallikutsuja (skeema +
+# registry-viittaukset). Mallipohjainen ajo (agent-suite skilltest) tapahtuu
+# vasta tagatulla julkaisulla mainilla.
+run_step "edgy-skill-evals" python3 tools/edgy-skill-evals.py
 
 # --- Vaihe 3d: EDGY-esimerkkikaavioiden lint --------------------------------
 # Jokaisen skillin mukana toimitettavan .drawio-esimerkin on oltava lint-puhdas
